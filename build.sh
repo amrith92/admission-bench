@@ -2,8 +2,9 @@
 set -euo pipefail
 mkdir -p out/classes
 cp=out/classes
-sources=(Limiter.java Dense.java Exact.java Replay.java Workload.java Footprint.java Tests.java)
+sources=(Limiter.java Dense.java Exact.java Replay.java Workload.java Footprint.java Tests.java Worker.java Study.java)
 if [[ ${1:-} == full ]]; then
+  sources+=(Conformance.java)
   sha256sum -c dependencies.sha256 >&2
   cp+=:out/lib/bucket.jar:out/lib/caffeine-3.2.2.jar:out/lib/snakeyaml-2.2.jar
   sources+=(BucketCache.java Ratebraid.java)

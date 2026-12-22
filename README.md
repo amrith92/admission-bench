@@ -6,7 +6,21 @@ One call spends one service, one tenant and one account permit together. Compare
 
 [Protocol and scoring](PROTOCOL.md) · [Adapter](Limiter.java) · [Initial results](logical.csv) · [Tighter limits](tight.csv) · [Paced smoke test](paced.csv)
 
-## First replay
+## Version 0.2 · portable conformance suite
+
+[Specification](SPEC.md) · [Sequential vectors](vectors.csv) · [Concurrent cases](races.csv) · [Results](RESULTS.md) · [Decision hashes](golden.csv) · [All Twitter scores](twitter-v02.csv)
+
+The suite now includes independent Redis Lua and native go-rate-limit/PostgreSQL adapters. Six configurations ran all eight million offers, including an in-process control using the Go library’s token transition. The native PostgreSQL comparison covers 8,192 offers in eight separately scored prefixes. Five placements of the bounded Ratebraid configuration missed 6,919–7,387 reference approvals on cluster 006. All misses remain visible in the published data.
+
+Verify the archived results with Python 3.10+ alone. For live tests, follow the [prerequisites and worker interface](SPEC.md#6-running-the-suite).
+
+```bash
+python3 audit.py
+bash v02.sh check  # vectors, partial-debit tests and bounded histories
+bash v02.sh all    # also rerun both Twitter profiles
+```
+
+## Version 0.1 · original replay
 
 Four public [Twitter cache samples](https://github.com/twitter/cache-trace/tree/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar) contribute one million requests each. Client ID becomes tenant, the full key becomes account, and every request shares a service budget within its cluster. The skew, repeats and recorded seconds come from production cache traffic. Limits and timing within each second are chosen here. These data contain no production rate-limiting decisions.
 
@@ -37,7 +51,7 @@ The returning workload offers 50,000 accounts twice, exactly one second apart. T
 
 These are single runs on a shared Linux VM, AMD EPYC 7763, OpenJDK 21.0.13.1 with a 2 GiB maximum heap. The adapter order follows each CSV. Approximate storage uses random internal salts. The paced runs exercise scheduled latency and late-start reporting on synthetic traffic only. Avoid ranking latency from this host. No benchmark here establishes production safety, throughput under contention or legitimate-user acceptance.
 
-## Run it
+## Run the original Java suite
 
 Use Bash and JDK 21. The quick check needs no network or third-party libraries.
 
@@ -47,7 +61,7 @@ java -cp out/classes bench.Tests exact dense
 bash run.sh logical churn,returning exact,dense
 ```
 
-For the full study use a Linux host with curl, tar, sha256sum, Python 3 and a JDK. The script verifies the pinned downloads and writes new CSVs under out/. To check the published data alone, use the second command.
+For the original Java study use a Linux host with curl, tar, sha256sum, Python 3 and a JDK. The script verifies the pinned downloads and writes new CSVs under out/. To check the published data alone, use the second command.
 
 ```bash
 bash reproduce.sh
