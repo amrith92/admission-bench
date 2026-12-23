@@ -31,7 +31,7 @@ public final class Study {
             s.reference+","+s.granted+","+s.matching+","+s.missed+","+s.extra,
             s.unsafe+","+s.eligibleDenied+","+s.repeat,debts+","+(bytes<0?"NA":bytes),
             bytes<0||debts==0?"NA":String.format(Locale.ROOT,"%.2f",(double)bytes/debts),hash));
-        if (s.unsafe!=0 || (!name.equals("ratebraid") && (s.missed!=0||s.extra!=0)))
+        if (s.unsafe!=0 || (!name.equals("ratebraid") && !name.startsWith("ratebraid-") && (s.missed!=0||s.extra!=0)))
             throw new AssertionError(name+" failed "+w.name()+" "+profile);
     }
 

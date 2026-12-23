@@ -6,6 +6,12 @@ One call spends one service, one tenant and one account permit together. Compare
 
 [Protocol and scoring](PROTOCOL.md) · [Adapter](Limiter.java) · [Initial results](logical.csv) · [Tighter limits](tight.csv) · [Paced smoke test](paced.csv)
 
+## Ratebraid storage comparison
+
+[Results and reproduction](STORAGE.md) · [Decision scores](storage-matrix.csv) · [Contention](storage-contention.csv) · [Paced latency](storage-paced.csv)
+
+Use `ratebraid-shared` to prioritize approval agreement on these traces and `ratebraid-direct` for the original control. Shared placement matched every Twitter decision over five runs. A hot tenant increased its latency cost, and both configurations missed approvals under synthetic churn. The original `ratebraid` name still selects the direct control.
+
 ## Version 0.2 · portable conformance suite
 
 [Specification](SPEC.md) · [Sequential vectors](vectors.csv) · [Concurrent cases](races.csv) · [Results](RESULTS.md) · [Decision hashes](golden.csv) · [All Twitter scores](twitter-v02.csv)

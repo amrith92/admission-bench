@@ -9,6 +9,14 @@ public final class Replay {
     static Limiter.Factory factory(String name) throws ReflectiveOperationException {
         if (name.equals("exact")) return Exact::new;
         if (name.equals("dense")) return Dense::new;
+        if (name.startsWith("ratebraid-")) {
+            var ctor = Class.forName("bench.Ratebraid").asSubclass(Limiter.class)
+                .getConstructor(Limiter.Policy.class, int.class, int.class, String.class);
+            return (p,n,m) -> {
+                try { return ctor.newInstance(p,n,m,name); }
+                catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+            };
+        }
         var c = Class.forName(switch (name) {
             case "bucket" -> "bench.BucketCache";
             case "ratebraid" -> "bench.Ratebraid";
